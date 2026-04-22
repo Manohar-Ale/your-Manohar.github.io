@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manohar A — Mobile App Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #161921;
+    --bg3: #1e2230;
+    --accent: #4f8ef7;
+    --accent2: #7c6af7;
+    --green: #3ecf8e;
+    --text: #e8eaf0;
+    --muted: #8a8fa8;
+    --border: rgba(255,255,255,0.08);
+    --card: rgba(255,255,255,0.04);
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(13,15,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 5rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    color: var(--accent);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 5px 14px; border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.125rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none; font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #3a7aee; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: var(--card); border-color: rgba(255,255,255,0.15); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 2.5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+    font-weight: 300;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-card:hover {
+    border-color: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+  }
+  .skill-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card h3 {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item {
+    padding-left: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -4px; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(79,142,247,0.2);
+  }
+  .timeline-meta {
+    display: flex; align-items: center; gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-date {
+    font-size: 0.8rem; color: var(--accent);
+    font-weight: 500;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.2);
+    padding: 2px 10px; border-radius: 100px;
+  }
+  .timeline-company {
+    font-size: 0.85rem; color: var(--muted);
+  }
+  .timeline-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.9rem; color: var(--muted);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    position: relative;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .timeline-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover {
+    border-color: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+  .project-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .project-domain {
+    font-size: 0.72rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .domain-erp { background: rgba(79,142,247,0.12); color: #7ab4fa; border: 1px solid rgba(79,142,247,0.2); }
+  .domain-agri { background: rgba(62,207,142,0.12); color: #3ecf8e; border: 1px solid rgba(62,207,142,0.2); }
+  .domain-service { background: rgba(124,106,247,0.12); color: #a99ef7; border: 1px solid rgba(124,106,247,0.2); }
+  .domain-hr { background: rgba(250,158,75,0.12); color: #fab96e; border: 1px solid rgba(250,158,75,0.2); }
+  .domain-b2b { background: rgba(240,80,100,0.12); color: #f07080; border: 1px solid rgba(240,80,100,0.2); }
+  .project-links { display: flex; gap: 8px; }
+  .store-link {
+    font-size: 0.72rem; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    padding: 3px 10px; border-radius: 100px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .store-link:hover {
+    color: var(--text);
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+  }
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .project-stack {
+    font-size: 0.78rem; color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+  .project-desc {
+    font-size: 0.875rem; color: var(--muted);
+    font-weight: 300; line-height: 1.65;
+    flex: 1;
+  }
+
+  /* CONTACT */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    border-color: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    transform: translateX(4px);
+  }
+  .contact-link-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-link-text { flex: 1; }
+  .contact-link-label {
+    font-size: 0.75rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .contact-link-val {
+    font-size: 0.9rem; color: var(--text); font-weight: 400;
+  }
+  .contact-link-arrow { color: var(--muted); font-size: 1rem; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+    color: var(--muted); font-size: 0.82rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* DECORATIVE BG */
+  .bg-glow {
+    position: fixed;
+    pointer-events: none; z-index: 0;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+  }
+  .bg-glow-1 {
+    width: 600px; height: 600px;
+    top: -200px; left: -100px;
+    background: var(--accent2);
+  }
+  .bg-glow-2 {
+    width: 400px; height: 400px;
+    top: 30vh; right: -100px;
+    background: var(--accent);
+  }
+  .wrap { position: relative; z-index: 1; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* DIVIDER */
+  .full-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 2.5rem;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 4rem; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; align-items: flex-start; padding: 1.5rem 1.25rem; }
+    .hero-stats { gap: 2rem; }
+    .full-divider { margin: 0 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Manohar A</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>
+      Building apps that<br>
+      <em>ship to millions.</em>
+    </h1>
+    <p class="hero-sub">
+      Flutter & Android Engineer with 3+ years of end-to-end mobile development.
+      9 published apps across Google Play and the App Store — spanning fintech, agri-tech, ERP, and more.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:manoharshiva19@gmail.com" class="btn btn-primary">Get in touch →</a>
+      <a href="https://www.linkedin.com/in/manohar-ale/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years experience</div>
+      </div>
+      <div>
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Published apps</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Platforms (Android & iOS)</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Industry domains</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="full-divider">
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <div class="section-eyebrow">What I work with</div>
+      <h2 class="section-title">Technical skills</h2>
+      <p class="section-desc">A production-tested stack built across real-world apps serving thousands of users daily.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(79,142,247,0.12);">📱</div>
+        <h3>Mobile</h3>
+        <div class="skill-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">Android (Java)</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">Xcode / iOS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(124,106,247,0.12);">⚡</div>
+        <h3>Architecture & State</h3>
+        <div class="skill-tags">
+          <span class="tag">Clean Architecture</span>
+          <span class="tag">MVVM</span>
+          <span class="tag">MVP / MVC</span>
+          <span class="tag">Provider</span>
+          <span class="tag">GetX</span>
+          <span class="tag">BLoC</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(62,207,142,0.12);">☁️</div>
+        <h3>Cloud & Backend</h3>
+        <div class="skill-tags">
+          <span class="tag">Firebase</span>
+          <span class="tag">Azure</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Crashlytics</span>
+          <span class="tag">Remote Config</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(250,158,75,0.12);">💳</div>
+        <h3>Payments & Hardware</h3>
+        <div class="skill-tags">
+          <span class="tag">Razorpay</span>
+          <span class="tag">CC Avenue</span>
+          <span class="tag">Bluetooth POS</span>
+          <span class="tag">SUNMI Devices</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(240,80,100,0.12);">🛠</div>
+        <h3>Tools & DevOps</h3>
+        <div class="skill-tags">
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">GitLab</span>
+          <span class="tag">Bitbucket</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Postman</span>
+          <span class="tag">Android Studio</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" style="background:rgba(79,142,247,0.12);">🤖</div>
+        <h3>AI Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Cursor</span>
+          <span class="tag">Anycomplete</span>
+          <span class="tag">GitHub Copilot</span>
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Gemini</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-divider">
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="reveal">
+      <div class="section-eyebrow">Career</div>
+      <h2 class="section-title">Experience</h2>
+      <p class="section-desc">3+ years building production mobile apps as the sole Flutter developer and as part of a cross-functional engineering team.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date">Dec 2024 – Feb 2026</span>
+          <span class="timeline-company">Cixcent Technologies Pvt. Ltd. · Hyderabad</span>
+        </div>
+        <div class="timeline-role">Flutter Developer</div>
+        <ul class="timeline-bullets">
+          <li>Sole mobile engineer — owned the entire lifecycle from architecture to Play Store & App Store deployment for jewellery ERP flagship apps Store24K and My Jeweller.</li>
+          <li>Designed scalable architecture with Provider and GetX, reducing state-management bugs by an estimated 40%.</li>
+          <li>Built a reusable UI component library (colors, typography, layouts) that accelerated new screen development by ~30%.</li>
+          <li>Integrated CC Avenue and Razorpay payment gateways with secure checkout flows, eliminating third-party redirect failures.</li>
+          <li>Implemented Bluetooth POS printing for SUNMI devices on both Android and iOS, streamlining order workflows.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-date">Sep 2022 – Nov 2024</span>
+          <span class="timeline-company">Calibrage Info Systems Pvt. Ltd. · Hyderabad</span>
+        </div>
+        <div class="timeline-role">Junior Android Developer</div>
+        <ul class="timeline-bullets">
+          <li>Developed and maintained 7+ Android and Flutter applications spanning ERP, e-commerce, HR management, and location-based domains.</li>
+          <li>Integrated Google Maps APIs for real-time field tracking and multi-location display in agri-tech apps.</li>
+          <li>Built offline-capable Android applications ensuring uninterrupted functionality in low-network environments.</li>
+          <li>Implemented multi-language (localisation) support, expanding user accessibility across regional markets.</li>
+          <li>Utilised Firebase for real-time data and managed CI/CD workflows through Git with Azure DevOps sprint tracking.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-divider">
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="reveal">
+      <div class="section-eyebrow">Portfolio</div>
+      <h2 class="section-title">Published apps</h2>
+      <p class="section-desc">9+ production apps live on Google Play and the Apple App Store — real products, real users.</p>
+    </div>
+    <div class="projects-grid reveal">
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-domain domain-erp">ERP · Jewellery</span>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=in.store24k" target="_blank" rel="noopener" class="store-link">Play ↗</a>
+            <a href="https://apps.apple.com/in/app/store24k" target="_blank" rel="noopener" class="store-link">iOS ↗</a>
+          </div>
+        </div>
+        <div class="project-name">Store24K</div>
+        <div class="project-stack">Flutter (Android & iOS)</div>
+        <p class="project-desc">Enterprise ERP platform for jewellery retailers, from single boutiques to multi-branch chains. Features real-time business insights, inventory management, and Bluetooth POS printing via SUNMI devices.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-domain domain-erp">ERP · Customer</span>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=in.myjeweller" target="_blank" rel="noopener" class="store-link">Play ↗</a>
+            <a href="https://apps.apple.com/in/app/my-jeweller" target="_blank" rel="noopener" class="store-link">iOS ↗</a>
+          </div>
+        </div>
+        <div class="project-name">My Jeweller</div>
+        <div class="project-stack">Flutter (Android & iOS)</div>
+        <p class="project-desc">Customer-facing companion app for jewellery businesses providing transparency, real-time updates, and seamless interaction between retailers and their customers.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-domain domain-agri">AgriTech</span>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=in.threefoilpalm.akshaya&hl=en" target="_blank" rel="noopener" class="store-link">Play ↗</a>
+          </div>
+        </div>
+        <div class="project-name">3F Smart Palm & 3F Akshaya</div>
+        <div class="project-stack">Android (Java)</div>
+        <p class="project-desc">Suite of apps for a leading oil palm company managing the full contract farmer lifecycle: farmer and farm registration, crop collection, geo-location plot capture, payment processing, and fertiliser ordering.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-domain domain-service">Service Booking</span>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=in.nammahairfixingzone" target="_blank" rel="noopener" class="store-link">Play ↗</a>
+            <a href="https://apps.apple.com/in/app/namma-hairfixingzone" target="_blank" rel="noopener" class="store-link">iOS ↗</a>
+          </div>
+        </div>
+        <div class="project-name">Namma HairFixingZone</div>
+        <div class="project-stack">Flutter (Android & iOS)</div>
+        <p class="project-desc">Appointment booking platform for hair replacement services in Bangalore. Allows users to browse services and schedule slots seamlessly through a clean, mobile-first interface.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-domain domain-hr">HRMS</span>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=in.hrms" target="_blank" rel="noopener" class="store-link">Play ↗</a>
+          </div>
+        </div>
+        <div class="project-name">HRMS Application</div>
+        <div class="project-stack">Android (Java)</div>
+        <p class="project-desc">Internal HR management system streamlining leave management, attendance tracking, and employee self-service workflows for enterprise clients.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-domain domain-b2b">B2B Sales</span>
+        </div>
+        <div class="project-name">SrikarBioTech</div>
+        <div class="project-stack">Flutter (Android & iOS)</div>
+        <p class="project-desc">Salesperson-facing app for bio-product order management including bio-pesticides and bio-fertilisers — with order creation, delivery tracking, payment collection, return management, and web admin portal.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="full-divider">
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrapper">
+      <div class="reveal">
+        <div class="section-eyebrow">Let's talk</div>
+        <h2 class="section-title">Open to new<br>opportunities</h2>
+        <p class="section-desc">I'm actively looking for Flutter and Android engineering roles. If you're building something great and need a mobile engineer who ships, let's connect.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:manoharshiva19@gmail.com" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(79,142,247,0.12);">✉️</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">manoharshiva19@gmail.com</div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="tel:+916301807242" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(62,207,142,0.12);">📞</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-val">+91 63018 07242</div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/manohar-ale/" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(124,106,247,0.12);">💼</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">Manohar Ale</div>
+          </div>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://github.com/" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-icon" style="background:rgba(255,255,255,0.06);">💻</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">Location</div>
+            <div class="contact-link-val">Hyderabad, Telangana 🇮🇳</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Manohar A · Mobile App Developer</span>
+    <span style="color: var(--muted);">Built with HTML · Hyderabad, India</span>
+  </footer>
+
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
